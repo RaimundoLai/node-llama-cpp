@@ -20,6 +20,8 @@ jobs:
       sha: ${{ steps.source.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: dev
 
       - name: Record source commit
         id: source
