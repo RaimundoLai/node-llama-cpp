@@ -92,13 +92,13 @@ describe.skipIf(!fs.existsSync(modelPath) || !fs.existsSync(mmprojPath))("Embedd
         expect(image.calculateCosineSimilarity(related)).toBeGreaterThan(image.calculateCosineSimilarity(unrelated));
     }, 30000);
 
-    test("requires a complete embedding batch and recovers after an undersized batch", async () => {
+    test("matches the batch size to the context size for non-causal models", async () => {
         const smallBatch = await model.createEmbeddingContext({contextSize: 8192, batchSize: 128});
         try {
-            await expect(smallBatch.getEmbeddingForMultimodal([
+            expect(smallBatch._llamaContext.batchSize).toBe(smallBatch._llamaContext.contextSize);
+            expect((await smallBatch.getEmbeddingForMultimodal([
                 {type: "image", image: path.join(fixturePath, "logo.png")}
-            ]))
-                .rejects.toThrow("batchSize to fit the complete input");
+            ])).vector).toHaveLength(768);
             expect((await smallBatch.getEmbeddingForMultimodal([{type: "text", text: "short input"}])).vector).toHaveLength(768);
         } finally {
             await smallBatch.dispose();

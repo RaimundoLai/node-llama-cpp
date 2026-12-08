@@ -161,9 +161,9 @@ console.log(textEmbedding.vector.length);
 
 `getEmbeddingForMultimodal` accepts ordered `text`, `image`, `audio`, and `video` parts. Audio files can be WAV, MP3, or FLAC. Video is decoded by llama.cpp with `ffmpeg` and `ffprobe`; the default sample rate is one frame per second. Keep the same model and projector for embeddings that you compare.
 
-Pooled multimodal embeddings evaluate the complete input in one batch so every text and media part contributes to the vector. Set `batchSize` and `contextSize` large enough for the whole input (for example, `8192` for EmbeddingGemma 2), and split long recordings into short clips. Inputs that exceed these limits are rejected before decoding. You can pass `{signal}` as the second argument to `getEmbeddingForMultimodal` to cancel before or after native evaluation.
+Pooled multimodal embeddings evaluate the complete input in one batch so every text and media part contributes to the vector. Set `contextSize` large enough for the whole input (for example, `8192` for EmbeddingGemma 2); for non-causal models such as EmbeddingGemma 2 the batch size is matched to the context size automatically, and for other models set `batchSize` large enough as well, and split long recordings into short clips. Inputs that exceed these limits are rejected before decoding. You can pass `{signal}` as the second argument to `getEmbeddingForMultimodal` to cancel before or after native evaluation.
 
-The native build must include a llama.cpp revision with `gemma-embedding2` support and mtmd. The tested revision is `4f92965a7bfa9e8eb6519908ff962e23c2cb7b93`. Keep development models in `test_models` and media fixtures in `assets`; no model downloads are performed by the tests.
+The native build must include a llama.cpp revision with `gemma-embedding2` support and mtmd. The tested release is `b13075`. Keep development models in `test_models` and media fixtures in `assets`; no model downloads are performed by the tests.
 
 ## Reranking Documents {#reranking}
 After you search for the most similar documents using embedding vectors,

@@ -71,7 +71,7 @@ namespace {
                 const auto length = keys.Length();
                 auto converted = jinja::mk_val<jinja::value_object>();
                 converted->val_obj.reserve(length);
-                converted->unordered.reserve(length);
+                converted->key_index.reserve(length);
                 for (uint32_t i = 0; i < length; i++) {
                     Napi::HandleScope scope(value.Env());
                     const auto key = keys.Get(i).As<Napi::String>();
@@ -92,7 +92,7 @@ namespace {
     // like gather_string_parts_recursive() from llama/llama.cpp/common/jinja/runtime.h but without copying arrays or string parts
     void appendResult(const jinja::value& value, std::string& output) {
         if (jinja::is_val<jinja::value_string>(value)) {
-            for (const auto& part : value->val_str.parts) {
+            for (const auto& part : jinja::cast_val<jinja::value_string>(value)->val_str.parts) {
                 output.append(part.val);
             }
         } else if (jinja::is_val<jinja::value_array>(value)) {
